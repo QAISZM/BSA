@@ -180,6 +180,56 @@ if (logoMark && data.logo_url) {
   logoMark.style.background = 'transparent';
   logoMark.style.boxShadow = 'none';
 }
+      
+      // About the School image
+      const aboutImage = document.querySelector('.about-img img');
+      if (aboutImage && data.about_image_url) {
+        aboutImage.src = data.about_image_url;
+      }
+
+      // Library
+      const facilities = document.querySelectorAll('.facility');
+      const facilitySettings = [
+        {
+          title: data.library_title,
+          description: data.library_description,
+          image: data.library_image_url
+        },
+        {
+          title: data.computer_title,
+          description: data.computer_description,
+          image: data.computer_image_url
+        },
+        {
+          title: data.activities_title,
+          description: data.activities_description,
+          image: data.activities_image_url
+        }
+      ];
+
+      facilities.forEach((facility, index) => {
+        const setting = facilitySettings[index];
+        if (!setting) return;
+
+        const img = facility.querySelector('img');
+        const label = facility.querySelector('span');
+
+        if (img && setting.image) img.src = setting.image;
+        if (label && setting.title) label.textContent = setting.title;
+
+        let description = facility.querySelector('.facility-description');
+        if (!description) {
+          description = document.createElement('p');
+          description.className = 'facility-description';
+          facility.appendChild(description);
+        }
+        description.textContent = setting.description || '';
+        description.style.cssText =
+          'position:absolute;left:14px;right:14px;bottom:58px;' +
+          'background:white;color:#12264a;padding:8px 12px;' +
+          'border-radius:10px;font-size:13px;text-align:center;';
+      });
+
       const heroImage = document.querySelector('.hero-photo img');
       if (heroImage && data.hero_image_url) {
         heroImage.src = data.hero_image_url;
