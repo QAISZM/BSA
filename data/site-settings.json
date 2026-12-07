@@ -1,5 +1,5 @@
 {
-  "school_name": "Best Schooling Academy",
+  "school_name": "The Best Schooling Academy",
   "tagline": "Learn • Grow • Excel",
   "introduction": "Welcome to Best Schooling Academy. We are located in New Kalay, Usman Abad, Mingora Swat, KPK, Pakistan.",
   "phone": "0946-812030",
@@ -10,6 +10,6 @@
   "facebook_url": "https://www.facebook.com/thebestschoolingacademy",
   "instagram_url": "",
   "youtube_url": "",
-  "logo": "assets/BSA Logo.jpg",
-  "hero_image": "assets/Sch.png"
+  "logo": "/assets/BSA Logo.jpg",
+  "hero_image": "/assets/Sch.png"
 }
