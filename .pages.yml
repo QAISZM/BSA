@@ -1,0 +1,83 @@
+media:
+  input: assets
+  output: /assets
+
+content:
+  - name: school_settings
+    label: School information
+    type: file
+    path: data/site-settings.json
+    fields:
+      - name: school_name
+        label: School name
+        type: string
+        required: true
+      - name: tagline
+        label: Short tagline
+        type: string
+      - name: introduction
+        label: About the school
+        type: rich-text
+      - name: phone
+        label: Phone number
+        type: string
+      - name: email
+        label: Email address
+        type: string
+      - name: whatsapp
+        label: WhatsApp number (international format)
+        type: string
+      - name: address
+        label: School address
+        type: text
+      - name: maps_url
+        label: Google Maps link
+        type: string
+      - name: facebook_url
+        label: Facebook page
+        type: string
+      - name: instagram_url
+        label: Instagram page
+        type: string
+      - name: youtube_url
+        label: YouTube channel
+        type: string
+      - name: logo
+        label: School logo
+        type: image
+      - name: hero_image
+        label: Main website photo
+        type: image
+
+  - name: notices
+    label: Notices and announcements
+    type: collection
+    path: content/notices
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, published]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Notice title
+        type: string
+        required: true
+      - name: date
+        label: Notice date
+        type: date
+      - name: published
+        label: Publish this notice
+        type: boolean
+        default: true
+      - name: cover
+        label: Notice image (optional)
+        type: image
+      - name: body
+        label: Notice details
+        type: rich-text
+
+settings:
+  content:
+    merge: true
