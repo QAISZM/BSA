@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BSA Admin Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172033;font-family:Arial,sans-serif}
+header{background:#164e8a;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+main{max-width:900px;margin:28px auto;padding:0 16px}.panel{background:white;border-radius:14px;padding:24px;box-shadow:0 8px 25px #14213d12}
+h1{margin-top:0}p{color:#596579;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-weight:600;margin:12px 0 6px}input,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px;font:inherit}
+textarea{min-height:90px;resize:vertical}.wide{grid-column:1/-1}
+button{padding:11px 16px;border:0;border-radius:7px;background:#164e8a;color:white;font-weight:700;cursor:pointer}
+#status{min-height:24px;margin-top:14px}@media(max-width:650px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}header{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><strong>Best Schooling Academy — Admin</strong><button id="logout">Sign out</button></header>
+<main><section class="panel">
+<h1>School information</h1>
+<p>Update the details below and press Save. The public website must also be connected to this Supabase project before these changes appear there.</p>
+<form id="settingsForm" class="grid">
+<div class="wide"><label for="school_name">School name</label><input id="school_name"></div>
+<div class="wide"><label for="tagline">Tagline</label><input id="tagline"></div>
+<div><label for="phone">Phone</label><input id="phone"></div>
+<div><label for="email">Email</label><input id="email" type="email"></div>
+<div><label for="whatsapp">WhatsApp number/link</label><input id="whatsapp"></div>
+<div><label for="maps_url">Google Maps link</label><input id="maps_url"></div>
+<div><label for="facebook">Facebook URL</label><input id="facebook"></div>
+<div><label for="instagram">Instagram URL</label><input id="instagram"></div>
+<div><label for="youtube">YouTube URL</label><input id="youtube"></div>
+<div class="wide"><label for="address">School address</label><input id="address"></div>
+<div class="wide"><label for="introduction">Introduction</label><textarea id="introduction"></textarea></div>
+<div><label for="logo_url">Logo image path or URL</label><input id="logo_url"></div>
+<div><label for="hero_image_url">Main photo path or URL</label><input id="hero_image_url"></div>
+<div class="wide"><button type="submit">Save changes</button><p id="status" role="status"></p></div>
+</form>
+</section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
+<script>
+const db = window.supabase.createClient(window.BSA_SUPABASE_URL, window.BSA_SUPABASE_ANON_KEY);
+const fields = ['school_name','tagline','phone','email','whatsapp','maps_url','facebook','instagram','youtube','address','introduction','logo_url','hero_image_url'];
+const statusEl = document.getElementById('status');
+async function start(){
+  const {data:{session}, error} = await db.auth.getSession();
+  if(error || !session){ location.href='index.html'; return; }
+  const {data:profile,error:profileError}=await db.from('admin_users').select('role').eq('user_id',session.user.id).maybeSingle();
+  if(profileError || !profile){ statusEl.textContent='This account is not authorized. Contact the site owner.'; await db.auth.signOut(); return; }
+  const {data,error:loadError}=await db.from('site_settings').select('*').eq('id',1).maybeSingle();
+  if(loadError){statusEl.textContent=loadError.message;return;}
+  if(data) fields.forEach(key=>{const el=document.getElementById(key);if(el)el.value=data[key]??'';});
+  statusEl.textContent='Signed in as '+profile.role+'.';
+}
+document.getElementById('settingsForm').addEventListener('submit',async e=>{
+  e.preventDefault();statusEl.textContent='Saving…';
+  const values={};fields.forEach(key=>values[key]=document.getElementById(key).value.trim());
+  const {error}=await db.from('site_settings').upsert({id:1,...values,updated_at:new Date().toISOString()});
+  statusEl.textContent=error?'Save failed: '+error.message:'Changes saved to the database.';
+});
+document.getElementById('logout').addEventListener('click',async()=>{await db.auth.signOut();location.href='index.html';});
+start();
+</script>
+</body></html>
