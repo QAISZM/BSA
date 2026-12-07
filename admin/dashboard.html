@@ -59,7 +59,41 @@ button.secondary{background:#e8eef7;color:#164e8a}
 
 <div class="wide"><label for="activities_title">Play & Activities title</label><input id="activities_title"><label for="activities_description">Play & Activities description</label><textarea id="activities_description"></textarea></div>
 <div class="wide image-field" data-field="activities_image_url"><label>Play & Activities image</label><div class="image-row"><div><label for="activities_image_url">Image URL</label><input id="activities_image_url" placeholder="Paste an image URL"></div><div><label for="upload_activities_image_url">Or upload from computer</label><input id="upload_activities_image_url" type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml"></div></div><img class="preview" id="preview_activities_image_url" alt="Activities preview"></div>
+<div class="wide"><h2>Urdu Translations (اردو)</h2></div>
 
+<div class="wide"><label>School name (Urdu)</label><input id="school_name_ur" dir="rtl"></div>
+<div class="wide"><label>Tagline (Urdu)</label><input id="tagline_ur" dir="rtl"></div>
+<div class="wide"><label>Address (Urdu)</label><input id="address_ur" dir="rtl"></div>
+<div class="wide"><label>About the school (Urdu)</label><textarea id="introduction_ur" dir="rtl"></textarea></div>
+
+<div class="wide"><label>Library title (Urdu)</label><input id="library_title_ur" dir="rtl"></div>
+<div class="wide"><label>Library description (Urdu)</label><textarea id="library_description_ur" dir="rtl"></textarea></div>
+
+<div class="wide"><label>Computer Learning title (Urdu)</label><input id="computer_title_ur" dir="rtl"></div>
+<div class="wide"><label>Computer Learning description (Urdu)</label><textarea id="computer_description_ur" dir="rtl"></textarea></div>
+
+<div class="wide"><label>Activities title (Urdu)</label><input id="activities_title_ur" dir="rtl"></div>
+<div class="wide"><label>Activities description (Urdu)</label><textarea id="activities_description_ur" dir="rtl"></textarea></div>
+
+<div class="wide"><h2>Principal's Message</h2></div>
+
+<div><label>Principal's name</label><input id="principal_name"></div>
+<div><label>Principal's name (Urdu)</label><input id="principal_name_ur" dir="rtl"></div>
+
+<div><label>Designation</label><input id="principal_designation"></div>
+<div><label>Designation (Urdu)</label><input id="principal_designation_ur" dir="rtl"></div>
+
+<div class="wide"><label>Principal's message (English)</label><textarea id="principal_message"></textarea></div>
+<div class="wide"><label>Principal's message (Urdu)</label><textarea id="principal_message_ur" dir="rtl"></textarea></div>
+
+<div class="wide image-field" data-field="principal_image_url">
+<label>Principal's photograph</label>
+<div class="image-row">
+<div><label for="principal_image_url">Image URL</label><input id="principal_image_url" placeholder="Paste an image URL"></div>
+<div><label for="upload_principal_image_url">Or upload from computer</label><input id="upload_principal_image_url" type="file" accept="image/jpeg,image/png,image/webp"></div>
+</div>
+<img class="preview" id="preview_principal_image_url" alt="Principal photo preview">
+</div>
 <div class="wide"><button type="submit">Save all changes</button><p id="status" role="status"></p></div>
 </form>
 </section>
@@ -69,11 +103,22 @@ button.secondary{background:#e8eef7;color:#164e8a}
 <script>
 const db = window.supabase.createClient(window.BSA_SUPABASE_URL, window.BSA_SUPABASE_ANON_KEY);
 const fields = [
-'school_name','tagline','phone','email','whatsapp','maps_url','facebook','instagram','youtube',
-'address','introduction','logo_url','hero_image_url','about_image_url',
-'library_title','library_description','library_image_url',
-'computer_title','computer_description','computer_image_url',
-'activities_title','activities_description','activities_image_url'
+  'school_name','tagline','phone','email','whatsapp','maps_url','facebook','instagram','youtube',
+  'address','introduction','logo_url','hero_image_url','about_image_url',
+
+  'library_title','library_description','library_image_url',
+  'computer_title','computer_description','computer_image_url',
+  'activities_title','activities_description','activities_image_url',
+
+  'school_name_ur','tagline_ur','address_ur','introduction_ur',
+  'library_title_ur','library_description_ur',
+  'computer_title_ur','computer_description_ur',
+  'activities_title_ur','activities_description_ur',
+
+  'principal_name','principal_name_ur',
+  'principal_designation','principal_designation_ur',
+  'principal_message','principal_message_ur',
+  'principal_image_url'
 ];
 const statusEl = document.getElementById('status');
 let currentUser = null;
@@ -125,7 +170,7 @@ document.getElementById('settingsForm').addEventListener('submit', async e => {
   e.preventDefault();
   statusEl.textContent='Uploading selected images and saving…';
   try {
-    for (const field of ['logo_url','hero_image_url','about_image_url','library_image_url','computer_image_url','activities_image_url']) {
+    for (const field of ['logo_url','hero_image_url','about_image_url','library_image_url','computer_image_url','activities_image_url','principal_image_url']) {
       await uploadImage(field);
     }
     const values={};
