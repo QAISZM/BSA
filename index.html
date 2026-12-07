@@ -166,7 +166,20 @@
 
       const facebook = document.querySelector('a[aria-label="Facebook"]');
       if (facebook && data.facebook) facebook.href = data.facebook;
+const logoMark = document.querySelector('.brand-mark');
 
+if (logoMark && data.logo_url) {
+  const logo = document.createElement('img');
+  logo.src = data.logo_url;
+  logo.alt = 'Best Schooling Academy logo';
+  logo.style.width = '100%';
+  logo.style.height = '100%';
+  logo.style.objectFit = 'contain';
+  logoMark.textContent = '';
+  logoMark.appendChild(logo);
+  logoMark.style.background = 'transparent';
+  logoMark.style.boxShadow = 'none';
+}
       const heroImage = document.querySelector('.hero-photo img');
       if (heroImage && data.hero_image_url) {
         heroImage.src = data.hero_image_url;
