@@ -230,6 +230,60 @@ if (logoMark && data.logo_url) {
           'border-radius:10px;font-size:13px;text-align:center;';
       });
 
+      // Floating WhatsApp button
+      const waNumber = (data.whatsapp || '').replace(/\D/g, '');
+
+      if (waNumber) {
+        let waButton = document.getElementById('bsa-whatsapp-float');
+
+        if (!waButton) {
+          waButton = document.createElement('a');
+          waButton.id = 'bsa-whatsapp-float';
+          waButton.textContent = 'WhatsApp Us';
+          waButton.target = '_blank';
+          waButton.rel = 'noopener';
+          waButton.style.cssText =
+            'position:fixed;right:22px;bottom:22px;z-index:9999;' +
+            'background:#25D366;color:white;padding:14px 20px;' +
+            'border-radius:40px;text-decoration:none;font-weight:bold;' +
+            'box-shadow:0 4px 14px #0003;';
+          document.body.appendChild(waButton);
+        }
+
+        waButton.href = 'https://wa.me/' + waNumber;
+      }
+
+      // Website QR code in the footer
+      const footer = document.querySelector('footer');
+
+      if (footer && !document.getElementById('bsa-website-qr')) {
+        const qrBox = document.createElement('div');
+        qrBox.id = 'bsa-website-qr';
+        qrBox.style.cssText =
+          'text-align:center;padding:20px;margin:20px auto;';
+
+        qrBox.innerHTML =
+          '<h3>Scan to Visit Our Website</h3>' +
+          '<div id="bsa-qr-image" style="display:inline-block;background:white;padding:10px;border-radius:8px;"></div>' +
+          '<p>Best Schooling Academy</p>';
+
+        footer.appendChild(qrBox);
+
+        const qrScript = document.createElement('script');
+        qrScript.src =
+          'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+
+        qrScript.onload = function () {
+          new QRCode(document.getElementById('bsa-qr-image'), {
+            text: window.location.origin + window.location.pathname,
+            width: 160,
+            height: 160
+          });
+        };
+
+        document.body.appendChild(qrScript);
+      }
+
       const heroImage = document.querySelector('.hero-photo img');
       if (heroImage && data.hero_image_url) {
         heroImage.src = data.hero_image_url;
