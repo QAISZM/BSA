@@ -28,6 +28,8 @@
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="admin/config.js"></script>  
 <script>
 const message = document.getElementById('message');
 if (!window.BSA_SUPABASE_URL || window.BSA_SUPABASE_URL.includes('PASTE_') ||
@@ -46,5 +48,55 @@ document.getElementById('loginForm').addEventListener('submit', async (event) =>
   location.href = 'dashboard.html';
 });
 </script>
+<script>
+const bsaDB = window.supabase.createClient(
+  window.BSA_SUPABASE_URL,
+  window.BSA_SUPABASE_ANON_KEY
+);
+
+async function loadBSASettings() {
+  const { data, error } = await bsaDB
+    .from('site_settings')
+    .select('*')
+    .eq('id', 1)
+    .single();
+
+  if (error || !data) {
+    console.error('Could not load school settings:', error);
+    return;
+  }
+
+  const setText = (id, value) => {
+    const el = document.getElementById(id);
+    if (el && value) el.textContent = value;
+  };
+
+  setText('schoolNameNav', data.school_name);
+  setText('taglineNav', data.tagline);
+  setText('footerSchoolName', data.school_name);
+  setText('schoolIntroduction', data.introduction);
+  setText('heroAddress', data.address);
+  setText('contactAddress', data.address);
+
+  const setLink = (id, value) => {
+    const el = document.getElementById(id);
+    if (el && value) el.href = value;
+  };
+
+  setLink('phoneLink', 'tel:' + data.phone);
+  setLink('emailLink', 'mailto:' + data.email);
+  setLink('heroMap', data.maps_url);
+  setLink('contactMap', data.maps_url);
+  setLink('whatsappLink', 'https://wa.me/' + data.whatsapp.replace(/\D/g, ''));
+  setLink('facebookLink', data.facebook);
+  setLink('instagramLink', data.instagram);
+  setLink('youtubeLink', data.youtube);
+
+  const hero = document.getElementById('heroImage');
+  if (hero && data.hero_image_url) hero.src = data.hero_image_url;
+}
+
+loadBSASettings();
+</script>  
 </body>
 </html>
