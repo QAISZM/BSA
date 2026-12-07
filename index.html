@@ -102,5 +102,81 @@
     navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
     document.getElementById('year').textContent=new Date().getFullYear();
   </script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin/config.js"></script>
+
+  <script>
+    const bsaDB = window.supabase.createClient(
+      window.BSA_SUPABASE_URL,
+      window.BSA_SUPABASE_ANON_KEY
+    );
+
+    async function loadSchoolSettings() {
+      const { data, error } = await bsaDB
+        .from('site_settings')
+        .select('*')
+        .eq('id', 1)
+        .single();
+
+      if (error || !data) {
+        console.error('School settings could not load:', error);
+        return;
+      }
+
+      const setText = (selector, value) => {
+        const el = document.querySelector(selector);
+        if (el && value) el.textContent = value;
+      };
+
+      setText('footer strong', data.school_name);
+      setText('.brand small', data.tagline);
+      setText('.about-copy p', data.introduction);
+
+      const address = data.address;
+      const locationText = document.querySelector('.location span:last-child');
+      if (locationText && address) {
+        locationText.firstChild.textContent = address;
+      }
+
+      const contactAddress = document.querySelector('.contact-item:first-child span:not(.contact-icon)');
+      if (contactAddress && address) contactAddress.textContent = address;
+
+      const phone = document.querySelector('.contact-item:nth-child(2) a[href^="tel:"]');
+      if (phone && data.phone) {
+        phone.href = 'tel:' + data.phone;
+        phone.textContent = data.phone;
+      }
+
+      const email = document.querySelector('.contact-item:nth-child(3) a[href^="mailto:"]');
+      if (email && data.email) {
+        email.href = 'mailto:' + data.email;
+        email.textContent = data.email;
+      }
+
+      document.querySelectorAll('a[href*="maps.app.goo.gl"]').forEach(a => {
+        if (data.maps_url) a.href = data.maps_url;
+      });
+
+      document.querySelectorAll('a[href*="wa.me"]').forEach(a => {
+        if (data.whatsapp) {
+          a.href = 'https://wa.me/' + data.whatsapp.replace(/\D/g, '');
+        }
+      });
+
+      const facebook = document.querySelector('a[aria-label="Facebook"]');
+      if (facebook && data.facebook) facebook.href = data.facebook;
+
+      const heroImage = document.querySelector('.hero-photo img');
+      if (heroImage && data.hero_image_url) {
+        heroImage.src = data.hero_image_url;
+      }
+    }
+
+    loadSchoolSettings();
+  </script>
+</body>
+</html>
+
 </body>
 </html>
