@@ -1,24 +1,37 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BSA Admin Dashboard</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172033;font-family:Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#172033;font-family:Arial,sans-serif}
 header{background:#164e8a;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}
-main{max-width:900px;margin:28px auto;padding:0 16px}.panel{background:white;border-radius:14px;padding:24px;box-shadow:0 8px 25px #14213d12}
-h1{margin-top:0}p{color:#596579;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-label{display:block;font-weight:600;margin:12px 0 6px}input,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px;font:inherit}
-textarea{min-height:90px;resize:vertical}.wide{grid-column:1/-1}
+main{max-width:1000px;margin:28px auto;padding:0 16px}
+.panel{background:white;border-radius:14px;padding:24px;margin-bottom:20px;box-shadow:0 8px 25px #14213d12}
+h1,h2{margin-top:0}h2{font-size:21px;color:#164e8a}
+p{color:#596579;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+.wide{grid-column:1/-1}
 button{padding:11px 16px;border:0;border-radius:7px;background:#164e8a;color:white;font-weight:700;cursor:pointer}
-#status{min-height:24px;margin-top:14px}@media(max-width:650px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}header{align-items:flex-start;flex-direction:column}}
+button.secondary{background:#e8eef7;color:#164e8a}
+.image-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.preview{max-width:180px;max-height:100px;object-fit:contain;display:block;margin-top:8px;border:1px solid #e2e8f0;border-radius:7px}
+.hint{font-size:13px;color:#64748b}
+#status{min-height:24px;margin-top:14px}
+@media(max-width:650px){.grid,.image-row{grid-template-columns:1fr}.wide{grid-column:auto}header{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
 <header><strong>Best Schooling Academy — Admin</strong><button id="logout">Sign out</button></header>
-<main><section class="panel">
+<main>
+<section class="panel">
 <h1>School information</h1>
-<p>Update the details below and press Save. The public website must also be connected to this Supabase project before these changes appear there.</p>
+<p>Update school details and images. For each image, either paste an image URL or choose a file from your computer and upload it.</p>
 <form id="settingsForm" class="grid">
 <div class="wide"><label for="school_name">School name</label><input id="school_name"></div>
 <div class="wide"><label for="tagline">Tagline</label><input id="tagline"></div>
@@ -30,34 +43,101 @@ button{padding:11px 16px;border:0;border-radius:7px;background:#164e8a;color:whi
 <div><label for="instagram">Instagram URL</label><input id="instagram"></div>
 <div><label for="youtube">YouTube URL</label><input id="youtube"></div>
 <div class="wide"><label for="address">School address</label><input id="address"></div>
-<div class="wide"><label for="introduction">Introduction</label><textarea id="introduction"></textarea></div>
-<div><label for="logo_url">Logo image path or URL</label><input id="logo_url"></div>
-<div><label for="hero_image_url">Main photo path or URL</label><input id="hero_image_url"></div>
-<div class="wide"><button type="submit">Save changes</button><p id="status" role="status"></p></div>
+<div class="wide"><label for="introduction">About the school text</label><textarea id="introduction"></textarea></div>
+
+<div class="wide"><h2>School images</h2><p class="hint">Maximum file size: 5 MB. Supported: JPG, PNG, WebP and SVG.</p></div>
+<div class="wide image-field" data-field="logo_url"><label>School logo</label><div class="image-row"><div><label for="logo_url">Image URL</label><input id="logo_url" placeholder="Paste an image URL"></div><div><label for="upload_logo_url">Or upload from computer</label><input id="upload_logo_url" type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml"></div></div><img class="preview" id="preview_logo_url" alt="Logo preview"></div>
+<div class="wide image-field" data-field="hero_image_url"><label>Main homepage photo</label><div class="image-row"><div><label for="hero_image_url">Image URL</label><input id="hero_image_url" placeholder="Paste an image URL"></div><div><label for="upload_hero_image_url">Or upload from computer</label><input id="upload_hero_image_url" type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml"></div></div><img class="preview" id="preview_hero_image_url" alt="Main photo preview"></div>
+<div class="wide image-field" data-field="about_image_url"><label>About the School image</label><div class="image-row"><div><label for="about_image_url">Image URL</label><input id="about_image_url" placeholder="Paste an image URL"></div><div><label for="upload_about_image_url">Or upload from computer</label><input id="upload_about_image_url" type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml"></div></div><img class="preview" id="preview_about_image_url" alt="About image preview"></div>
+
+<div class="wide"><h2>Facilities</h2></div>
+<div class="wide"><label for="library_title">Library title</label><input id="library_title"><label for="library_description">Library description</label><textarea id="library_description"></textarea></div>
+<div class="wide image-field" data-field="library_image_url"><label>Library image</label><div class="image-row"><div><label for="library_image_url">Image URL</label><input id="library_image_url" placeholder="Paste an image URL"></div><div><label for="upload_library_image_url">Or upload from computer</label><input id="upload_library_image_url" type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml"></div></div><img class="preview" id="preview_library_image_url" alt="Library preview"></div>
+
+<div class="wide"><label for="computer_title">Computer Learning title</label><input id="computer_title"><label for="computer_description">Computer Learning description</label><textarea id="computer_description"></textarea></div>
+<div class="wide image-field" data-field="computer_image_url"><label>Computer Learning image</label><div class="image-row"><div><label for="computer_image_url">Image URL</label><input id="computer_image_url" placeholder="Paste an image URL"></div><div><label for="upload_computer_image_url">Or upload from computer</label><input id="upload_computer_image_url" type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml"></div></div><img class="preview" id="preview_computer_image_url" alt="Computer Learning preview"></div>
+
+<div class="wide"><label for="activities_title">Play & Activities title</label><input id="activities_title"><label for="activities_description">Play & Activities description</label><textarea id="activities_description"></textarea></div>
+<div class="wide image-field" data-field="activities_image_url"><label>Play & Activities image</label><div class="image-row"><div><label for="activities_image_url">Image URL</label><input id="activities_image_url" placeholder="Paste an image URL"></div><div><label for="upload_activities_image_url">Or upload from computer</label><input id="upload_activities_image_url" type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml"></div></div><img class="preview" id="preview_activities_image_url" alt="Activities preview"></div>
+
+<div class="wide"><button type="submit">Save all changes</button><p id="status" role="status"></p></div>
 </form>
-</section></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 <script>
 const db = window.supabase.createClient(window.BSA_SUPABASE_URL, window.BSA_SUPABASE_ANON_KEY);
-const fields = ['school_name','tagline','phone','email','whatsapp','maps_url','facebook','instagram','youtube','address','introduction','logo_url','hero_image_url'];
+const fields = [
+'school_name','tagline','phone','email','whatsapp','maps_url','facebook','instagram','youtube',
+'address','introduction','logo_url','hero_image_url','about_image_url',
+'library_title','library_description','library_image_url',
+'computer_title','computer_description','computer_image_url',
+'activities_title','activities_description','activities_image_url'
+];
 const statusEl = document.getElementById('status');
-async function start(){
+let currentUser = null;
+
+function showPreview(field, url) {
+  const img = document.getElementById('preview_' + field);
+  if (!img) return;
+  img.src = url || '';
+  img.style.display = url ? 'block' : 'none';
+}
+fields.filter(f => f.endsWith('_url')).forEach(field => {
+  const input = document.getElementById(field);
+  if (input) input.addEventListener('input', () => showPreview(field, input.value.trim()));
+});
+
+async function uploadImage(field) {
+  const fileInput = document.getElementById('upload_' + field);
+  const file = fileInput && fileInput.files[0];
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) throw new Error('Please choose an image smaller than 5 MB.');
+  const allowed = ['image/jpeg','image/png','image/webp','image/svg+xml'];
+  if (!allowed.includes(file.type)) throw new Error('Please use JPG, PNG, WebP or SVG.');
+  const safeName = file.name.toLowerCase().replace(/[^a-z0-9._-]+/g,'-');
+  const path = field.replace('_url','') + '/' + Date.now() + '-' + safeName;
+  const { error } = await db.storage.from('school-images').upload(path, file, { upsert: false, contentType: file.type });
+  if (error) throw error;
+  const { data } = db.storage.from('school-images').getPublicUrl(path);
+  document.getElementById(field).value = data.publicUrl;
+  showPreview(field, data.publicUrl);
+  fileInput.value = '';
+}
+
+async function start() {
   const {data:{session}, error} = await db.auth.getSession();
-  if(error || !session){ location.href='index.html'; return; }
+  if (error || !session) { location.href = 'index.html'; return; }
+  currentUser = session.user;
   const {data:profile,error:profileError}=await db.from('admin_users').select('role').eq('user_id',session.user.id).maybeSingle();
-  if(profileError || !profile){ statusEl.textContent='This account is not authorized. Contact the site owner.'; await db.auth.signOut(); return; }
+  if (profileError || !profile) { statusEl.textContent='This account is not authorized. Contact the site owner.'; await db.auth.signOut(); return; }
   const {data,error:loadError}=await db.from('site_settings').select('*').eq('id',1).maybeSingle();
-  if(loadError){statusEl.textContent=loadError.message;return;}
-  if(data) fields.forEach(key=>{const el=document.getElementById(key);if(el)el.value=data[key]??'';});
+  if (loadError) { statusEl.textContent=loadError.message; return; }
+  if (data) {
+    fields.forEach(key => { const el=document.getElementById(key); if(el) el.value=data[key]??''; });
+    fields.filter(f=>f.endsWith('_url')).forEach(field=>showPreview(field, data[field] || ''));
+  }
   statusEl.textContent='Signed in as '+profile.role+'.';
 }
-document.getElementById('settingsForm').addEventListener('submit',async e=>{
-  e.preventDefault();statusEl.textContent='Saving…';
-  const values={};fields.forEach(key=>values[key]=document.getElementById(key).value.trim());
-  const {error}=await db.from('site_settings').upsert({id:1,...values,updated_at:new Date().toISOString()});
-  statusEl.textContent=error?'Save failed: '+error.message:'Changes saved to the database.';
+
+document.getElementById('settingsForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  statusEl.textContent='Uploading selected images and saving…';
+  try {
+    for (const field of ['logo_url','hero_image_url','about_image_url','library_image_url','computer_image_url','activities_image_url']) {
+      await uploadImage(field);
+    }
+    const values={};
+    fields.forEach(key=>values[key]=document.getElementById(key).value.trim());
+    const {error}=await db.from('site_settings').upsert({id:1,...values,updated_at:new Date().toISOString()});
+    statusEl.textContent=error?'Save failed: '+error.message:'All changes saved successfully.';
+  } catch (error) {
+    statusEl.textContent='Upload/save failed: '+error.message;
+  }
 });
 document.getElementById('logout').addEventListener('click',async()=>{await db.auth.signOut();location.href='index.html';});
 start();
 </script>
-</body></html>
+</body>
+</html>
