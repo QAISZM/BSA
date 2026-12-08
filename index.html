@@ -39,8 +39,8 @@
       <a class="brand" href="#home" aria-label="Best Schooling Academy home"><span class="brand-mark">✦</span><span>BEST SCHOOLING<br>ACADEMY<small>LEARN • GROW • EXCEL</small></span></a>
       <button class="menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav class="navlinks" id="navLinks">
-  <a href="#home">Home</a>
-  <a href="#about">About</a>
+  <a href="#home" data-i18n="home">Home</a>
+  <a href="#about" data-i18n="about">About</a>
   <a href="#facilities">Facilities</a>
   <a href="#contact">Contact</a>
 
@@ -57,11 +57,11 @@
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">A place to learn and grow</span>
+          <span class="eyebrow" data-i18n="welcome">A place to learn and grow</span>
           <h1>Welcome to<br>Best Schooling<br>Academy</h1>
           <div class="location"><span class="pin">●</span><span>New Kalay, Usman Abad,<br>Mingora Swat, KPK, Pakistan<br><a href="https://maps.app.goo.gl/LZRMbQYveGbPJ4o56" target="_blank" rel="noopener noreferrer" style="color:var(--blue);text-decoration:underline;font-size:14px">View school on Google Maps ↗</a></span></div>
-          <p>Building bright futures through learning, curiosity and confidence. Every learner deserves the chance to shine.</p>
-          <a class="btn" href="#about">Discover Our School <span>→</span></a>
+          <p data-i18n="heroText">Building bright futures through learning, curiosity and confidence. Every learner deserves the chance to shine.</p>
+          <a class="btn" href="#about"><span data-i18n="discover">Discover Our School</span> <span>→</span></a>
         </div>
         <div class="hero-photo"><img src="assets/students-hero.jpg" alt="Students learning together at school"><div class="photo-tag">Learn Today • Lead Tomorrow</div></div>
       </div>
@@ -69,15 +69,15 @@
     <section id="about">
       <div class="container about-grid">
         <div class="about-img"><img src="assets/school-building.jpg" alt="School building"></div>
-        <div class="about-copy"><span class="eyebrow">Who we are</span><h2>About Our School</h2><p>Best Schooling Academy is a learning community in New Kalay, Usman Abad, Mingora Swat. Our aim is to encourage students to learn, grow and work towards a bright future.</p><a class="btn btn-blue" href="#facilities">Explore Facilities <span>→</span></a></div>
+        <div class="about-copy"><span class="eyebrow">Who we are</span><h2 data-i18n="aboutTitle">About Our School</h2><p data-i18n="aboutText">Best Schooling Academy is a learning community in New Kalay, Usman Abad, Mingora Swat. Our aim is to encourage students to learn, grow and work towards a bright future.</p><a class="btn btn-blue" href="#facilities"><span data-i18n="explore">Explore Facilities</span> <span>→</span></a></div>
       </div>
     </section>
     <section class="why" id="why">
-      <div class="container"><div class="section-title"><h2>Why Choose Us?</h2><p>A positive place for every student to grow.</p></div>
+      <div class="container"><div class="section-title"><h2 data-i18n="why">Why Choose Us?</h2><p data-i18n="whyIntro">A positive place for every student to grow.</p></div>
         <div class="cards">
-          <article class="card"><div class="icon">▤</div><h3>Quality Learning</h3><p>Encouraging strong foundations, curiosity and a love of learning.</p></article>
-          <article class="card"><div class="icon">♧</div><h3>Caring Teachers</h3><p>Supporting students with guidance, encouragement and care.</p></article>
-          <article class="card"><div class="icon">★</div><h3>Student Growth</h3><p>Helping learners build confidence, skills and good values.</p></article>
+          <article class="card"><div class="icon">▤</div><h3 data-i18n="quality">Quality Learning</h3><p data-i18n="qualityText">Encouraging strong foundations, curiosity and a love of learning.</p></article>
+          <article class="card"><div class="icon">♧</div><h3 data-i18n="caring">Caring Teachers</h3><p data-i18n="caringText">Supporting students with guidance, encouragement and care.</p></article>
+          <article class="card"><div class="icon">★</div><h3 data-i18n="growth">Student Growth</h3><p data-i18n="growthText">Helping learners build confidence, skills and good values.</p></article>
         </div>
       </div>
     </section>
@@ -132,7 +132,7 @@
   <section id="principal" style="background:#f3f7fc;padding:65px 0">
   <div class="container">
     <div class="section-title">
-      <h2 id="principalHeading">Principal's Message</h2>
+      <h2 id="principalHeading" data-i18n="principal">Principal's Message</h2>
     </div>
 
     <div style="display:flex;align-items:center;gap:30px;flex-wrap:wrap;justify-content:center">
@@ -367,32 +367,66 @@ if (principalPhoto && data.principal_image_url) {
 // English and Urdu language support
 const translations = {
   en: {
+    home: "Home",
+    about: "About",
     facilities: "Our Facilities",
     facilitiesIntro: "Spaces that make learning engaging.",
-    library: "▤  Library",
-    computer: "▣  Computer Learning",
-    activities: "⚽  Play & Activities",
+    library: "▤ Library",
+    computer: "▣ Computer Learning",
+    activities: "⚽ Play & Activities",
+    why: "Why Choose Us?",
+    whyIntro: "A positive place for every student to grow.",
+    quality: "Quality Learning",
+    qualityText: "Encouraging strong foundations, curiosity and a love of learning.",
+    caring: "Caring Teachers",
+    caringText: "Supporting students with guidance, encouragement and care.",
+    growth: "Student Growth",
+    growthText: "Helping learners build confidence, skills and good values.",
     contact: "Get in Touch",
     contactIntro: "We would be happy to hear from you.",
     visit: "Visit Us",
     maps: "Open Google Maps ↗",
     phone: "Phone",
     whatsapp: "Chat on WhatsApp ↗",
-    email: "Email"
+    email: "Email",
+    principal: "Principal's Message",
+    welcome: "A place to learn and grow",
+    heroText: "Building bright futures through learning, curiosity and confidence. Every learner deserves the chance to shine.",
+    discover: "Discover Our School",
+    aboutTitle: "About Our School",
+    aboutText: "Best Schooling Academy is a learning community in New Kalay, Usman Abad, Mingora Swat. Our aim is to encourage students to learn, grow and work towards a bright future.",
+    explore: "Explore Facilities"
   },
   ur: {
+    home: "صفحہ اول",
+    about: "ہمارے بارے میں",
     facilities: "ہماری سہولیات",
     facilitiesIntro: "ایسی جگہیں جہاں سیکھنا دلچسپ بن جاتا ہے۔",
-    library: "▤  کتب خانہ",
-    computer: "▣  کمپیوٹر کی تعلیم",
-    activities: "⚽  کھیل اور سرگرمیاں",
+    library: "▤ کتب خانہ",
+    computer: "▣ کمپیوٹر کی تعلیم",
+    activities: "⚽ کھیل اور سرگرمیاں",
+    why: "ہمیں کیوں منتخب کریں؟",
+    whyIntro: "ہر طالب علم کی ترقی کے لیے ایک مثبت ماحول۔",
+    quality: "معیاری تعلیم",
+    qualityText: "بنیادی تعلیم، تجسس اور سیکھنے کا شوق پیدا کرنا۔",
+    caring: "شفقت کرنے والے اساتذہ",
+    caringText: "رہنمائی، حوصلہ افزائی اور توجہ کے ساتھ طلبہ کی مدد۔",
+    growth: "طلبہ کی ترقی",
+    growthText: "طلبہ میں اعتماد، مہارتیں اور اچھی اقدار پیدا کرنا۔",
     contact: "ہم سے رابطہ کریں",
     contactIntro: "ہم آپ کی رائے سن کر خوش ہوں گے۔",
     visit: "ہمارا پتہ",
     maps: "گوگل میپس پر دیکھیں ↗",
     phone: "فون",
     whatsapp: "واٹس ایپ پر رابطہ کریں ↗",
-    email: "ای میل"
+    email: "ای میل",
+    principal: "پرنسپل کا پیغام",
+    welcome: "سیکھنے اور ترقی کرنے کی جگہ",
+    heroText: "تعلیم، تجسس اور خود اعتمادی کے ذریعے روشن مستقبل کی تعمیر۔ ہر طالب علم کو آگے بڑھنے کا موقع ملنا چاہیے۔",
+    discover: "ہمارے اسکول کے بارے میں جانیں",
+    aboutTitle: "ہمارے اسکول کے بارے میں",
+    aboutText: "بیسٹ اسکولنگ اکیڈمی نیو کلے، عثمان آباد، مینگورہ سوات میں ایک تعلیمی ادارہ ہے۔ ہمارا مقصد طلبہ کو سیکھنے، ترقی کرنے اور روشن مستقبل کی جانب بڑھنے کی ترغیب دینا ہے۔",
+    explore: "سہولیات دیکھیں"
   }
 };
 
@@ -410,6 +444,8 @@ function setLanguage(language) {
       element.textContent = translatedText;
     }
   });
+
+  document.body.classList.toggle("urdu-language", selectedLanguage === "ur");
 }
 
 const languageSelect = document.getElementById("languageSelect");
