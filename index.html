@@ -38,7 +38,19 @@
     <div class="container nav">
       <a class="brand" href="#home" aria-label="Best Schooling Academy home"><span class="brand-mark">✦</span><span>BEST SCHOOLING<br>ACADEMY<small>LEARN • GROW • EXCEL</small></span></a>
       <button class="menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
-      <nav class="navlinks" id="navLinks"><a href="#home">Home</a><a href="#about">About</a><a href="#facilities">Facilities</a><a href="#contact">Contact</a><a class="btn" href="#contact">Admissions Open <span>→</span></a></nav>
+      <nav class="navlinks" id="navLinks">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#facilities">Facilities</a>
+  <a href="#contact">Contact</a>
+
+  <select id="languageSelect" aria-label="Select language" style="padding:9px 12px;border-radius:8px;border:1px solid #ddd;font-weight:700">
+    <option value="en">English</option>
+    <option value="ur">اردو</option>
+  </select>
+
+  <a class="btn" href="#contact">Admissions Open <span>→</span></a>
+</nav>
     </div>
   </header>
   <main>
@@ -69,25 +81,74 @@
         </div>
       </div>
     </section>
-    <section id="facilities">
-      <div class="container"><div class="section-title"><h2>Our Facilities</h2><p>Spaces that make learning engaging.</p></div>
-        <div class="facility-grid">
-          <div class="facility"><img src="assets/library.jpg" alt="Library"><span>▤ &nbsp; Library</span></div>
-          <div class="facility"><img src="assets/computer-lab.jpg" alt="Computer lab"><span>▣ &nbsp; Computer Learning</span></div>
-          <div class="facility"><img src="assets/playground.jpg" alt="Playground"><span>⚽ &nbsp; Play & Activities</span></div>
+   <section id="facilities">
+  <div class="container">
+    <div class="section-title">
+      <h2 data-i18n="facilities">Our Facilities</h2>
+      <p data-i18n="facilitiesIntro">Spaces that make learning engaging.</p>
+    </div>
+    <div class="facility-grid">
+      <div class="facility"><img src="assets/library.jpg" alt="Library"><span data-i18n="library">▤ &nbsp; Library</span></div>
+      <div class="facility"><img src="assets/computer-lab.jpg" alt="Computer lab"><span data-i18n="computer">▣ &nbsp; Computer Learning</span></div>
+      <div class="facility"><img src="assets/playground.jpg" alt="Playground"><span data-i18n="activities">⚽ &nbsp; Play & Activities</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-title">
+      <h2 data-i18n="contact">Get in Touch</h2>
+      <p data-i18n="contactIntro">We would be happy to hear from you.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <span class="contact-icon">⌖</span>
+        <div>
+          <b data-i18n="visit">Visit Us</b>
+          <span>New Kalay, Usman Abad,<br>Mingora Swat, KPK, Pakistan</span><br>
+          <a href="https://maps.app.goo.gl/LZRMbQYveGbPJ4o56" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:underline;font-weight:750;display:inline-block;margin-top:8px" data-i18n="maps">Open Google Maps ↗</a>
         </div>
       </div>
-    </section>
-    <section class="contact" id="contact">
-      <div class="container"><div class="section-title"><h2>Get in Touch</h2><p>We would be happy to hear from you.</p></div>
-        <div class="contact-grid">
-          <div class="contact-item"><span class="contact-icon">⌖</span><div><b>Visit Us</b><span>New Kalay, Usman Abad,<br>Mingora Swat, KPK, Pakistan</span><br><a href="https://maps.app.goo.gl/LZRMbQYveGbPJ4o56" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:underline;font-weight:750;display:inline-block;margin-top:8px">Open Google Maps ↗</a></div></div>
-          <div class="contact-item"><span class="contact-icon">☎</span><div><b>Phone</b><a href="tel:0946812030" style="color:#e4edff">0946-812030</a><br><a href="https://wa.me/923339499277" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:underline;font-weight:750;display:inline-block;margin-top:8px">Chat on WhatsApp ↗</a></div></div>
-          <div class="contact-item"><span class="contact-icon">✉</span><div><b>Email</b><a href="mailto:bsamingora@gmail.com" style="color:#e4edff">bsamingora@gmail.com</a></div></div>
+      <div class="contact-item">
+        <span class="contact-icon">☎</span>
+        <div>
+          <b data-i18n="phone">Phone</b>
+          <a href="tel:0946812030" style="color:#e4edff">0946-812030</a><br>
+          <a href="https://wa.me/923339499277" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:underline;font-weight:750;display:inline-block;margin-top:8px" data-i18n="whatsapp">Chat on WhatsApp ↗</a>
         </div>
       </div>
-    </section>
+      <div class="contact-item">
+        <span class="contact-icon">✉</span>
+        <div>
+          <b data-i18n="email">Email</b>
+          <a href="mailto:bsamingora@gmail.com" style="color:#e4edff">bsamingora@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
   </main>
+  <section id="principal" style="background:#f3f7fc;padding:65px 0">
+  <div class="container">
+    <div class="section-title">
+      <h2 id="principalHeading">Principal's Message</h2>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:30px;flex-wrap:wrap;justify-content:center">
+      <img id="principalPhoto"
+           src=""
+           alt="Principal"
+           style="width:220px;height:250px;object-fit:cover;border-radius:18px;display:none">
+
+      <div style="flex:1;min-width:260px">
+        <h2 id="principalName"></h2>
+        <p id="principalDesignation"></p>
+        <p id="principalMessage" style="line-height:1.9"></p>
+      </div>
+    </div>
+  </div>
+</section>
   <footer><div class="container"><strong>Best Schooling Academy</strong> &nbsp; | &nbsp; Learn • Grow • Excel<br>
     <div class="social-links" style="display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin:12px 0">
       <a href="https://www.facebook.com/thebestschoolingacademy" target="_blank" rel="noopener noreferrer" aria-label="Facebook" style="color:#fff;text-decoration:underline">Facebook</a>
@@ -283,7 +344,20 @@ if (logoMark && data.logo_url) {
 
         document.body.appendChild(qrScript);
       }
+// Principal's Message
+const principalPhoto = document.getElementById('principalPhoto');
+const principalName = document.getElementById('principalName');
+const principalDesignation = document.getElementById('principalDesignation');
+const principalMessage = document.getElementById('principalMessage');
 
+if (principalName) principalName.textContent = data.principal_name || '';
+if (principalDesignation) principalDesignation.textContent = data.principal_designation || '';
+if (principalMessage) principalMessage.textContent = data.principal_message || '';
+
+if (principalPhoto && data.principal_image_url) {
+  principalPhoto.src = data.principal_image_url;
+  principalPhoto.style.display = 'block';
+}
       const heroImage = document.querySelector('.hero-photo img');
       if (heroImage && data.hero_image_url) {
         heroImage.src = data.hero_image_url;
