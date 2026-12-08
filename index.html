@@ -194,14 +194,22 @@
       setText('.brand small', data.tagline);
       setText('.about-copy p', data.introduction);
 
-      const address = data.address;
-      const locationText = document.querySelector('.location span:last-child');
-      if (locationText && address) {
-        locationText.firstChild.textContent = address;
-      }
+     const address = data.address;
+const locationText = document.querySelector('.location span:last-child');
+const contactAddress = document.querySelector('.contact-item:first-child span:not(.contact-icon)');
 
-      const contactAddress = document.querySelector('.contact-item:first-child span:not(.contact-icon)');
-      if (contactAddress && address) contactAddress.textContent = address;
+const currentLanguage = document.getElementById('languageSelect')?.value || 'en';
+const translatedAddress = translations[currentLanguage].schoolAddress;
+
+if (locationText && address) {
+  locationText.dataset.schoolAddress = address;
+  locationText.firstChild.textContent = translatedAddress;
+}
+
+if (contactAddress && address) {
+  contactAddress.dataset.schoolAddress = address;
+  contactAddress.textContent = translatedAddress;
+}
 
       const phone = document.querySelector('.contact-item:nth-child(2) a[href^="tel:"]');
       if (phone && data.phone) {
@@ -385,6 +393,7 @@ const translations = {
     contact: "Get in Touch",
     contactIntro: "We would be happy to hear from you.",
     visit: "Visit Us",
+    schoolAddress: "New Kalay, Usman Abad, Mingora Swat, KPK, Pakistan",
     maps: "Open Google Maps ↗",
     phone: "Phone",
     whatsapp: "Chat on WhatsApp ↗",
@@ -416,6 +425,7 @@ const translations = {
     contact: "ہم سے رابطہ کریں",
     contactIntro: "ہم آپ کی رائے سن کر خوش ہوں گے۔",
     visit: "ہمارا پتہ",
+    schoolAddress: "نیو کلے، عثمان آباد، مینگورہ سوات، خیبر پختونخوا، پاکستان",
     maps: "گوگل میپس پر دیکھیں ↗",
     phone: "فون",
     whatsapp: "واٹس ایپ پر رابطہ کریں ↗",
@@ -446,6 +456,17 @@ function setLanguage(language) {
   });
 
   document.body.classList.toggle("urdu-language", selectedLanguage === "ur");
+  const translatedAddress = translations[selectedLanguage].schoolAddress;
+
+const locationText = document.querySelector('.location span:last-child');
+if (locationText && locationText.dataset.schoolAddress) {
+  locationText.firstChild.textContent = translatedAddress;
+}
+
+const contactAddress = document.querySelector('.contact-item:first-child span:not(.contact-icon)');
+if (contactAddress && contactAddress.dataset.schoolAddress) {
+  contactAddress.textContent = translatedAddress;
+}
 }
 
 const languageSelect = document.getElementById("languageSelect");
