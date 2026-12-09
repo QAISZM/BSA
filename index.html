@@ -590,6 +590,7 @@ card.style.cssText = `
   color:#26384d;
 `;
 
+const heading = document.createElement('h3');
 const isUrdu = document.getElementById('languageSelect')?.value === 'ur';
 const announcementTitle = isUrdu && item.title_ur ? item.title_ur : item.title;
 const announcementMessage = isUrdu && item.message_ur ? item.message_ur : item.message;
