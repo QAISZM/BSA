@@ -360,7 +360,13 @@ const principalMessage = document.getElementById('principalMessage');
 
 if (principalName) principalName.textContent = data.principal_name || '';
 if (principalDesignation) principalDesignation.textContent = data.principal_designation || '';
-if (principalMessage) principalMessage.textContent = data.principal_message || '';
+if (principalMessage) {
+  principalMessage.dataset.english = data.principal_message || '';
+  principalMessage.dataset.urdu = data.principal_message_ur || '';
+  principalMessage.textContent = currentLanguage === 'ur'
+    ? principalMessage.dataset.urdu
+    : principalMessage.dataset.english;
+}
 
 if (principalPhoto && data.principal_image_url) {
   principalPhoto.src = data.principal_image_url;
@@ -456,6 +462,13 @@ function setLanguage(language) {
   });
 
   document.body.classList.toggle("urdu-language", selectedLanguage === "ur");
+  const principalMessage = document.getElementById('principalMessage');
+
+if (principalMessage) {
+  principalMessage.textContent = selectedLanguage === 'ur'
+    ? principalMessage.dataset.urdu
+    : principalMessage.dataset.english;
+}
   const translatedAddress = translations[selectedLanguage].schoolAddress;
 
 const locationText = document.querySelector('.location span:last-child');
