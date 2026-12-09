@@ -576,11 +576,11 @@ if (languageSelect) {
  
 const card = document.createElement('div');
 card.style.cssText = `
-  width:calc(100% - 32px);
-  max-width:680px;
+  width:100%;
+  max-width:980px;
   box-sizing:border-box;
   margin:14px auto;
-  padding:16px 20px;
+  padding:16px 24px;
   background:#ffffff;
   border:1px solid #dce6f1;
   border-left:5px solid #f2bd45;
@@ -588,6 +588,7 @@ card.style.cssText = `
   box-shadow:0 4px 14px rgba(0,0,0,0.08);
   color:#26384d;
 `;
+
 
 const heading = document.createElement('h3');
 heading.textContent = item.title;
@@ -600,15 +601,22 @@ heading.style.cssText = `
 `;
 
 const message = document.createElement('p');
+
 message.style.cssText = `
+  display:block;
+  width:100%;
+  max-width:none;
+  box-sizing:border-box;
   font-size:15px;
   line-height:1.7;
   color:#34445a;
   margin:0;
+  padding:0;
   text-align:left;
   white-space:pre-line;
-  overflow-wrap:anywhere;
+  overflow-wrap:break-word;
 `;
+
 
 const lines = (item.message || '').split(/\r?\n/);
 let lastLine = lines.length - 1;
