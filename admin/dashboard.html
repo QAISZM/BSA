@@ -85,18 +85,29 @@ button.secondary{background:#e8eef7;color:#164e8a}
 
 <div class="wide"><label>Principal's message (English)</label><textarea id="principal_message"></textarea></div>
 <div class="wide"><label>Principal's message (Urdu)</label><textarea id="principal_message_ur" dir="rtl"></textarea></div>
-  <div class="wide">
+
+<div class="wide">
   <h2>School Announcements</h2>
 </div>
 
 <div class="wide">
-  <label>Announcement title</label>
-  <input id="announcement_title" placeholder="Enter announcement title">
+  <label>Announcement title (English)</label>
+  <input id="announcement_title" placeholder="Enter English title">
 </div>
 
 <div class="wide">
-  <label>Announcement message</label>
-  <textarea id="announcement_message" placeholder="Write your announcement"></textarea>
+  <label>Announcement message (English)</label>
+  <textarea id="announcement_message" placeholder="Write English announcement"></textarea>
+</div>
+
+<div class="wide">
+  <label>اعلان کا عنوان (اردو)</label>
+  <input id="announcement_title_ur" placeholder="اردو میں عنوان لکھیں" dir="rtl">
+</div>
+
+<div class="wide">
+  <label>اعلان کا پیغام (اردو)</label>
+  <textarea id="announcement_message_ur" placeholder="اردو میں اعلان لکھیں" dir="rtl"></textarea>
 </div>
 
 <div class="wide">
@@ -109,7 +120,9 @@ button.secondary{background:#e8eef7;color:#164e8a}
 <div class="wide">
   <button type="button" id="publishAnnouncement">Publish Announcement</button>
   <p id="announcementStatus"></p>
-  <div class="wide">
+</div>
+
+<div class="wide">
   <h3>Saved Announcements</h3>
   <div id="adminAnnouncementsList">Loading announcements...</div>
 </div>
@@ -296,11 +309,15 @@ document.getElementById('publishAnnouncement').addEventListener('click', async (
 
   status.textContent = 'Publishing...';
 
-  const { error } = await db.from('announcements').insert({
-    title: title,
-    message: message,
-    is_published: isPublished
-  });
+ 
+const { error } = await db.from('announcements').insert({
+  title: title,
+  message: message,
+  title_ur: document.getElementById('announcement_title_ur').value.trim(),
+  message_ur: document.getElementById('announcement_message_ur').value.trim(),
+  is_published: isPublished
+});
+
 
   if (error) {
     status.textContent = 'Error: ' + error.message;
@@ -310,6 +327,8 @@ document.getElementById('publishAnnouncement').addEventListener('click', async (
   status.textContent = 'Announcement saved successfully!';
   document.getElementById('announcement_title').value = '';
   document.getElementById('announcement_message').value = '';
+  document.getElementById('announcement_title_ur').value = '';
+document.getElementById('announcement_message_ur').value = '';
   document.getElementById('announcement_published').checked = false;
 
   await loadAdminAnnouncements();
