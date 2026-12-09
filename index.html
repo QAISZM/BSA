@@ -541,9 +541,10 @@ if (contactAddress && contactAddress.dataset.schoolAddress) {
 const languageSelect = document.getElementById("languageSelect");
 
 if (languageSelect) {
-  languageSelect.addEventListener("change", function () {
+languageSelect.addEventListener("change", function () {
     setLanguage(this.value);
-  });
+    loadAnnouncements();
+});
 
   setLanguage(languageSelect.value);
 }
@@ -555,7 +556,7 @@ if (languageSelect) {
 
   const { data, error } = await bsaDB
     .from('announcements')
-    .select('title, message, created_at')
+    .select('title, message, title_ur, message_ur, created_at')
     .eq('is_published', true)
     .order('created_at', { ascending: false });
 
@@ -589,9 +590,13 @@ card.style.cssText = `
   color:#26384d;
 `;
 
+const isUrdu = document.getElementById('languageSelect')?.value === 'ur';
+const announcementTitle = isUrdu && item.title_ur ? item.title_ur : item.title;
+const announcementMessage = isUrdu && item.message_ur ? item.message_ur : item.message;
 
-const heading = document.createElement('h3');
-heading.textContent = item.title;
+heading.textContent = announcementTitle;
+heading.dir = isUrdu ? 'rtl' : 'ltr';
+
 heading.style.cssText = `
   font-size:20px;
   line-height:1.35;
@@ -618,7 +623,7 @@ message.style.cssText = `
 `;
 
 
-const lines = (item.message || '').split(/\r?\n/);
+const lines = (announcementMessage || '').split(/\r?\n/);
 let lastLine = lines.length - 1;
 
 while (lastLine >= 0 && !lines[lastLine].trim()) {
@@ -626,8 +631,7 @@ while (lastLine >= 0 && !lines[lastLine].trim()) {
 }
 
 const signatureText = lastLine >= 0 ? lines[lastLine].trim() : '';
-
-if (/^school administration$/i.test(signatureText)) {
+if (/^(school administration|اسکول انتظامیہ)$/i.test(signatureText)) {
   message.textContent = lines.slice(0, lastLine).join('\n').trim();
 
   const signature = document.createElement('p');
@@ -644,7 +648,9 @@ if (/^school administration$/i.test(signatureText)) {
   card.appendChild(message);
   card.appendChild(signature);
 } else {
-  message.textContent = item.message;
+ message.textContent = announcementMessage;
+message.dir = isUrdu ? 'rtl' : 'ltr';
+message.style.textAlign = isUrdu ? 'right' : 'left';
   card.appendChild(heading);
   card.appendChild(message);
 }
