@@ -60,6 +60,50 @@ button.secondary{background:#e8eef7;color:#164e8a}
 <div class="wide"><label for="activities_title">Play & Activities title</label><input id="activities_title"><label for="activities_description">Play & Activities description</label><textarea id="activities_description"></textarea></div>
 <div class="wide image-field" data-field="activities_image_url"><label>Play & Activities image</label><div class="image-row"><div><label for="activities_image_url">Image URL</label><input id="activities_image_url" placeholder="Paste an image URL"></div><div><label for="upload_activities_image_url">Or upload from computer</label><input id="upload_activities_image_url" type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml"></div></div><img class="preview" id="preview_activities_image_url" alt="Activities preview"></div>
 <div class="wide"><h2>Urdu Translations (اردو)</h2></div>
+  
+<div class="wide">
+  <h2>Additional Facilities</h2>
+  <p>Add more school facilities whenever you need them.</p>
+</div>
+
+<div class="wide">
+  <label>Facility title (English)</label>
+  <input id="new_facility_title" placeholder="e.g. Science Laboratory">
+
+  <label>Facility description (English)</label>
+  <textarea id="new_facility_description" placeholder="Describe this facility"></textarea>
+</div>
+
+<div class="wide">
+  <label>Facility title (Urdu)</label>
+  <input id="new_facility_title_ur" dir="rtl" placeholder="اردو میں عنوان">
+
+  <label>Facility description (Urdu)</label>
+  <textarea id="new_facility_description_ur" dir="rtl" placeholder="اردو میں تفصیل"></textarea>
+</div>
+
+<div class="wide">
+  <label>Facility image URL</label>
+  <input id="new_facility_image" placeholder="Paste image URL (optional)">
+</div>
+
+<div class="wide">
+  <label>
+    <input type="checkbox" id="new_facility_published" checked>
+    Show this facility on the main website
+  </label>
+</div>
+
+<div class="wide">
+  <button type="button" id="addFacility">Add Facility</button>
+  <p id="facilityStatus"></p>
+</div>
+
+<div class="wide">
+  <h3>Saved Additional Facilities</h3>
+  <div id="adminFacilitiesList">Loading facilities...</div>
+</div>
+
 
 <div class="wide"><label>School name (Urdu)</label><input id="school_name_ur" dir="rtl"></div>
 <div class="wide"><label>Tagline (Urdu)</label><input id="tagline_ur" dir="rtl"></div>
@@ -224,26 +268,76 @@ document.getElementById('settingsForm').addEventListener('submit', async e => {
 document.getElementById('logout').addEventListener('click',async()=>{await db.auth.signOut();location.href='index.html';});
 start();
 
-async function loadAdminAnnouncements() {
-  const list = document.getElementById('adminAnnouncementsList');
+async function loadAdminFacilities() {
+  const list = document.getElementById('adminFacilitiesList');
   if (!list) return;
 
-  list.textContent = 'Loading announcements...';
+  list.textContent = 'Loading facilities...';
 
   const { data, error } = await db
-    .from('announcements')
-    .select('id, title, message, is_published, created_at')
-    .order('created_at', { ascending: false });
+    .from('facilities')
+    .select('*')
+    .order('sort_order', { ascending: true });
 
   if (error) {
-    list.textContent = 'Error loading announcements: ' + error.message;
+    list.textContent = 'Error loading facilities: ' + error.message;
     return;
   }
+  const addFacilityButton = document.getElementById('addFacility');
+
+if (addFacilityButton) {
+  addFacilityButton.addEventListener('click', async () => {
+    const title = document.getElementById('new_facility_title').value.trim();
+    const description = document.getElementById('new_facility_description').value.trim();
+    const titleUr = document.getElementById('new_facility_title_ur').value.trim();
+    const descriptionUr = document.getElementById('new_facility_description_ur').value.trim();
+    const image = document.getElementById('new_facility_image').value.trim();
+    const published = document.getElementById('new_facility_published').checked;
+    const status = document.getElementById('facilityStatus');
+
+    if (!title) {
+      alert('Please enter the facility title.');
+      return;
+    }
+
+    addFacilityButton.disabled = true;
+    addFacilityButton.textContent = 'Saving...';
+
+    const { error } = await db.from('facilities').insert([{
+      title: title,
+      description: description,
+      title_ur: titleUr,
+      description_ur: descriptionUr,
+      image_url: image,
+      is_published: published
+    }]);
+
+    if (error) {
+      status.textContent = 'Save failed: ' + error.message;
+    } else {
+      status.textContent = 'Facility saved successfully!';
+
+      document.getElementById('new_facility_title').value = '';
+      document.getElementById('new_facility_description').value = '';
+      document.getElementById('new_facility_title_ur').value = '';
+      document.getElementById('new_facility_description_ur').value = '';
+      document.getElementById('new_facility_image').value = '';
+      document.getElementById('new_facility_published').checked = true;
+
+      await loadAdminFacilities();
+    }
+
+    addFacilityButton.disabled = false;
+    addFacilityButton.textContent = 'Add Facility';
+  });
+}
+
+loadAdminFacilities();
 
   list.innerHTML = '';
 
   if (!data || data.length === 0) {
-    list.textContent = 'No saved announcements.';
+    list.textContent = 'No additional facilities added yet.';
     return;
   }
 
@@ -255,46 +349,44 @@ async function loadAdminAnnouncements() {
     const title = document.createElement('h3');
     title.textContent = item.title;
 
-    const message = document.createElement('p');
-    message.textContent = item.message;
+    const description = document.createElement('p');
+    description.textContent = item.description || '';
 
     const status = document.createElement('p');
     status.textContent = item.is_published ? 'Published' : 'Not published';
 
     const deleteButton = document.createElement('button');
     deleteButton.type = 'button';
-    deleteButton.textContent = 'Delete permanently';
+    deleteButton.textContent = 'Delete facility';
     deleteButton.style.background = '#c62828';
 
     deleteButton.addEventListener('click', async () => {
-      if (!confirm('Are you sure you want to permanently delete this announcement?')) return;
+      if (!confirm('Are you sure you want to delete this facility?')) return;
 
       deleteButton.disabled = true;
-      deleteButton.textContent = 'Deleting...';
 
       const { error: deleteError } = await db
-        .from('announcements')
+        .from('facilities')
         .delete()
         .eq('id', item.id);
 
       if (deleteError) {
         alert('Delete failed: ' + deleteError.message);
         deleteButton.disabled = false;
-        deleteButton.textContent = 'Delete permanently';
         return;
       }
 
-      await loadAdminAnnouncements();
+      await loadAdminFacilities();
     });
 
     card.appendChild(title);
-    card.appendChild(message);
+    card.appendChild(description);
     card.appendChild(status);
     card.appendChild(deleteButton);
     list.appendChild(card);
   });
 }
-
+  
 // Publish announcement
 document.getElementById('publishAnnouncement').addEventListener('click', async () => {
   const title = document.getElementById('announcement_title').value.trim();
