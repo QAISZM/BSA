@@ -208,6 +208,35 @@ document.getElementById('settingsForm').addEventListener('submit', async e => {
 });
 document.getElementById('logout').addEventListener('click',async()=>{await db.auth.signOut();location.href='index.html';});
 start();
+  document.getElementById('publishAnnouncement').addEventListener('click', async () => {
+  const title = document.getElementById('announcement_title').value.trim();
+  const message = document.getElementById('announcement_message').value.trim();
+  const isPublished = document.getElementById('announcement_published').checked;
+  const status = document.getElementById('announcementStatus');
+
+  if (!title || !message) {
+    status.textContent = 'Please enter both a title and message.';
+    return;
+  }
+
+  status.textContent = 'Publishing...';
+
+  const { error } = await db.from('announcements').insert({
+    title: title,
+    message: message,
+    is_published: isPublished
+  });
+
+  if (error) {
+    status.textContent = 'Error: ' + error.message;
+    return;
+  }
+
+  status.textContent = 'Announcement saved successfully!';
+  document.getElementById('announcement_title').value = '';
+  document.getElementById('announcement_message').value = '';
+  document.getElementById('announcement_published').checked = false;
+});
 </script>
 </body>
 </html>
