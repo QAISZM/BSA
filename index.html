@@ -573,36 +573,76 @@ if (languageSelect) {
   }
 
   data.forEach(item => {
-    const card = document.createElement('div');
+ 
+const card = document.createElement('div');
 card.style.cssText = `
-  background:white;
-  padding:12px 18px;
-  margin:10px auto 0;
-  max-width:850px;
-  border-radius:10px;
-  border-left:5px solid #ffd166;
-  box-shadow:0 4px 12px rgba(0,0,0,0.12);
-  color:#17324d;
+  width:calc(100% - 32px);
+  max-width:680px;
+  box-sizing:border-box;
+  margin:14px auto;
+  padding:16px 20px;
+  background:#ffffff;
+  border:1px solid #dce6f1;
+  border-left:5px solid #f2bd45;
+  border-radius:12px;
+  box-shadow:0 4px 14px rgba(0,0,0,0.08);
+  color:#26384d;
 `;
 
 const heading = document.createElement('h3');
 heading.textContent = item.title;
-heading.style.cssText = 'font-size:19px;color:#164e8a;margin:0 0 12px;text-align:center;';
-
-const message = document.createElement('p');
-message.textContent = item.message;
-message.style.cssText = `
-  font-size:14px;
-  line-height:1.5;
-  color:#34445a;
-  margin:0;
-  white-space:pre-line;
-  text-align:left;
+heading.style.cssText = `
+  font-size:20px;
+  line-height:1.35;
+  color:#164e8a;
+  text-align:center;
+  margin:0 0 14px;
 `;
 
-card.appendChild(heading);
-card.appendChild(message);
+const message = document.createElement('p');
+message.style.cssText = `
+  font-size:15px;
+  line-height:1.7;
+  color:#34445a;
+  margin:0;
+  text-align:left;
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+`;
+
+const lines = (item.message || '').split(/\r?\n/);
+let lastLine = lines.length - 1;
+
+while (lastLine >= 0 && !lines[lastLine].trim()) {
+  lastLine--;
+}
+
+const signatureText = lastLine >= 0 ? lines[lastLine].trim() : '';
+
+if (/^school administration$/i.test(signatureText)) {
+  message.textContent = lines.slice(0, lastLine).join('\n').trim();
+
+  const signature = document.createElement('p');
+  signature.textContent = signatureText;
+  signature.style.cssText = `
+    text-align:right;
+    font-size:14px;
+    font-weight:700;
+    color:#164e8a;
+    margin:12px 0 0;
+  `;
+
+  card.appendChild(heading);
+  card.appendChild(message);
+  card.appendChild(signature);
+} else {
+  message.textContent = item.message;
+  card.appendChild(heading);
+  card.appendChild(message);
+}
+
 list.appendChild(card);
+
   });
 }
 
