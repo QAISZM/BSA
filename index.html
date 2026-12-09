@@ -129,6 +129,18 @@
   </div>
 </section>
   </main>
+  <section id="announcements" style="padding:55px 0;background:#fff">
+  <div class="container">
+    <div class="section-title">
+      <h2>School Announcements</h2>
+      <p>Latest news and important updates from our school.</p>
+    </div>
+
+    <div id="announcementsList">
+      <p style="text-align:center">Loading announcements...</p>
+    </div>
+  </div>
+</section>
   <section id="principal" style="background:#f3f7fc;padding:65px 0">
   <div class="container">
     <div class="section-title">
@@ -519,6 +531,47 @@ if (languageSelect) {
 }
 
     loadSchoolSettings();
+    async function loadAnnouncements() {
+  const list = document.getElementById('announcementsList');
+  if (!list) return;
+
+  const { data, error } = await bsaDB
+    .from('announcements')
+    .select('title, message, created_at')
+    .eq('is_published', true)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    list.textContent = 'Announcements are temporarily unavailable.';
+    console.error(error);
+    return;
+  }
+
+  list.innerHTML = '';
+
+  if (!data || data.length === 0) {
+    list.textContent = 'No announcements at the moment.';
+    return;
+  }
+
+  data.forEach(item => {
+    const card = document.createElement('div');
+    card.style.cssText = 'background:#f3f7fc;padding:22px;margin:15px 0;border-radius:12px;';
+
+    const heading = document.createElement('h3');
+    heading.textContent = item.title;
+
+    const message = document.createElement('p');
+    message.textContent = item.message;
+    message.style.lineHeight = '1.8';
+
+    card.appendChild(heading);
+    card.appendChild(message);
+    list.appendChild(card);
+  });
+}
+
+loadAnnouncements();
   </script>
 </body>
 </html>
