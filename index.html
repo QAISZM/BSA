@@ -587,7 +587,7 @@ card.style.cssText = `
 
 const heading = document.createElement('h3');
 heading.textContent = item.title;
-heading.style.cssText = 'font-size:17px;color:#164e8a;margin:0 0 4px;';
+heading.style.cssText = 'font-size:19px;color:#164e8a;margin:0 0 12px;text-align:center;';
 
 const message = document.createElement('p');
 message.textContent = item.message;
@@ -597,6 +597,7 @@ message.style.cssText = `
   color:#34445a;
   margin:0;
   white-space:pre-line;
+  text-align:left;
 `;
 
 card.appendChild(heading);
