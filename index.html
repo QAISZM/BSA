@@ -54,6 +54,41 @@
     </div>
   </header>
   <main>
+    <section id="announcements" style="
+  padding:35px 0;
+  background:linear-gradient(135deg,#123d70,#0879bd);
+">
+  <div class="container">
+
+    <div style="text-align:center;margin-bottom:22px">
+      <span style="
+        display:inline-block;
+        background:#ffd166;
+        color:#17324d;
+        padding:8px 20px;
+        border-radius:30px;
+        font-weight:800;
+        font-size:14px;
+        letter-spacing:1px;
+      ">📢 SCHOOL ANNOUNCEMENT</span>
+
+      <h2 style="color:white;font-size:30px;margin:16px 0 8px">
+        Latest News & Updates
+      </h2>
+
+      <p style="color:#e5f2ff;margin:0">
+        Important notices and updates for students and parents.
+      </p>
+    </div>
+
+    <div id="announcementsList" aria-live="polite">
+      <p style="text-align:center;color:white">
+        Loading announcements...
+      </p>
+    </div>
+
+  </div>
+</section>
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div>
@@ -129,17 +164,7 @@
   </div>
 </section>
   </main>
-  <section id="announcements" style="padding:55px 0;background:#fff">
-  <div class="container">
-    <div class="section-title">
-      <h2>School Announcements</h2>
-      <p>Latest news and important updates from our school.</p>
-    </div>
 
-    <div id="announcementsList">
-      <p style="text-align:center">Loading announcements...</p>
-    </div>
-  </div>
 </section>
   <section id="principal" style="background:#f3f7fc;padding:65px 0">
   <div class="container">
@@ -556,14 +581,30 @@ if (languageSelect) {
 
   data.forEach(item => {
     const card = document.createElement('div');
-    card.style.cssText = 'background:#f3f7fc;padding:22px;margin:15px 0;border-radius:12px;';
+   card.style.cssText = `
+  background:white;
+  padding:28px;
+  margin:18px auto;
+  max-width:850px;
+  border-radius:16px;
+  border-left:7px solid #ffd166;
+  box-shadow:0 10px 30px rgba(0,0,0,0.18);
+  color:#17324d;
+`;
 
     const heading = document.createElement('h3');
     heading.textContent = item.title;
+    heading.style.cssText = 'font-size:25px;color:#164e8a;margin:0 0 15px;';
 
     const message = document.createElement('p');
     message.textContent = item.message;
-    message.style.lineHeight = '1.8';
+   message.style.cssText = `
+  font-size:17px;
+  line-height:1.9;
+  color:#34445a;
+  margin:0;
+  white-space:pre-line;
+`;
 
     card.appendChild(heading);
     card.appendChild(message);
