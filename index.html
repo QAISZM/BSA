@@ -358,8 +358,20 @@ const principalName = document.getElementById('principalName');
 const principalDesignation = document.getElementById('principalDesignation');
 const principalMessage = document.getElementById('principalMessage');
 
-if (principalName) principalName.textContent = data.principal_name || '';
-if (principalDesignation) principalDesignation.textContent = data.principal_designation || '';
+if (principalName) {
+  principalName.dataset.english = data.principal_name || '';
+  principalName.dataset.urdu = data.principal_name_ur || '';
+  principalName.textContent = currentLanguage === 'ur'
+    ? principalName.dataset.urdu
+    : principalName.dataset.english;
+}
+if (principalDesignation) {
+  principalDesignation.dataset.english = data.principal_designation || '';
+  principalDesignation.dataset.urdu = data.principal_designation_ur || '';
+  principalDesignation.textContent = currentLanguage === 'ur'
+    ? principalDesignation.dataset.urdu
+    : principalDesignation.dataset.english;
+}
 if (principalMessage) {
   principalMessage.dataset.english = data.principal_message || '';
   principalMessage.dataset.urdu = data.principal_message_ur || '';
@@ -463,6 +475,20 @@ function setLanguage(language) {
 
   document.body.classList.toggle("urdu-language", selectedLanguage === "ur");
   const principalMessage = document.getElementById('principalMessage');
+  const principalName = document.getElementById('principalName');
+const principalDesignation = document.getElementById('principalDesignation');
+
+if (principalName) {
+  principalName.textContent = selectedLanguage === 'ur'
+    ? principalName.dataset.urdu
+    : principalName.dataset.english;
+}
+
+if (principalDesignation) {
+  principalDesignation.textContent = selectedLanguage === 'ur'
+    ? principalDesignation.dataset.urdu
+    : principalDesignation.dataset.english;
+}
 
 if (principalMessage) {
   principalMessage.textContent = selectedLanguage === 'ur'
