@@ -85,6 +85,31 @@ button.secondary{background:#e8eef7;color:#164e8a}
 
 <div class="wide"><label>Principal's message (English)</label><textarea id="principal_message"></textarea></div>
 <div class="wide"><label>Principal's message (Urdu)</label><textarea id="principal_message_ur" dir="rtl"></textarea></div>
+  <div class="wide">
+  <h2>School Announcements</h2>
+</div>
+
+<div class="wide">
+  <label>Announcement title</label>
+  <input id="announcement_title" placeholder="Enter announcement title">
+</div>
+
+<div class="wide">
+  <label>Announcement message</label>
+  <textarea id="announcement_message" placeholder="Write your announcement"></textarea>
+</div>
+
+<div class="wide">
+  <label>
+    <input type="checkbox" id="announcement_published">
+    Publish announcement on main website
+  </label>
+</div>
+
+<div class="wide">
+  <button type="button" id="publishAnnouncement">Publish Announcement</button>
+  <p id="announcementStatus"></p>
+</div>
 
 <div class="wide image-field" data-field="principal_image_url">
 <label>Principal's photograph</label>
