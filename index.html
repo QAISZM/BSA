@@ -54,42 +54,35 @@
     </div>
   </header>
   <main>
-    <section id="announcements" style="
-  padding:35px 0;
-  background:linear-gradient(135deg,#123d70,#0879bd);
+ 
+    <section class="hero" id="home">
+      <section id="announcements" style="
+  padding:15px 0;
+  background:linear-gradient(120deg,#123d70,#0879bd);
 ">
   <div class="container">
-
-    <div style="text-align:center;margin-bottom:22px">
+    <div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap">
       <span style="
-        display:inline-block;
         background:#ffd166;
         color:#17324d;
-        padding:8px 20px;
-        border-radius:30px;
+        padding:6px 12px;
+        border-radius:20px;
         font-weight:800;
-        font-size:14px;
-        letter-spacing:1px;
+        font-size:12px;
       ">📢 SCHOOL ANNOUNCEMENT</span>
 
-      <h2 style="color:white;font-size:30px;margin:16px 0 8px">
+      <h2 style="color:white;font-size:19px;margin:5px 0">
         Latest News & Updates
       </h2>
-
-      <p style="color:#e5f2ff;margin:0">
-        Important notices and updates for students and parents.
-      </p>
     </div>
 
-    <div id="announcementsList" aria-live="polite">
-      <p style="text-align:center;color:white">
+    <div id="announcementsList">
+      <p style="text-align:center;color:white;margin:8px">
         Loading announcements...
       </p>
     </div>
-
   </div>
 </section>
-    <section class="hero" id="home">
       <div class="container hero-grid">
         <div>
           <span class="eyebrow" data-i18n="welcome">A place to learn and grow</span>
@@ -581,38 +574,34 @@ if (languageSelect) {
 
   data.forEach(item => {
     const card = document.createElement('div');
-   card.style.cssText = `
+card.style.cssText = `
   background:white;
-  padding:28px;
-  margin:18px auto;
+  padding:12px 18px;
+  margin:10px auto 0;
   max-width:850px;
-  border-radius:16px;
-  border-left:7px solid #ffd166;
-  box-shadow:0 10px 30px rgba(0,0,0,0.18);
+  border-radius:10px;
+  border-left:5px solid #ffd166;
+  box-shadow:0 4px 12px rgba(0,0,0,0.12);
   color:#17324d;
 `;
 
-    const heading = document.createElement('h3');
-    heading.textContent = item.title;
-    heading.style.cssText = 'font-size:25px;color:#164e8a;margin:0 0 15px;';
+const heading = document.createElement('h3');
+heading.textContent = item.title;
+heading.style.cssText = 'font-size:17px;color:#164e8a;margin:0 0 4px;';
 
-    const message = document.createElement('p');
-    message.textContent = item.message;
-   message.style.cssText = `
-  font-size:17px;
-  line-height:1.9;
+const message = document.createElement('p');
+message.textContent = item.message;
+message.style.cssText = `
+  font-size:14px;
+  line-height:1.5;
   color:#34445a;
   margin:0;
   white-space:pre-line;
 `;
 
-    card.appendChild(heading);
-    card.appendChild(message);
-    list.appendChild(card);
-  });
-}
-
-loadAnnouncements();
+card.appendChild(heading);
+card.appendChild(message);
+list.appendChild(card);
   </script>
 </body>
 </html>
